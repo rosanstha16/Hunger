@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hunger - Food Delivery App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- main navigation bar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+        
+            <div class="logo-container">
+                <img src="../assets/WhatsApp Image 2026-06-17 at 10.18.21 AM (1).jpeg" alt="Hunger Logo" class="logo-img">
+                <span class="brand-text">Hunger</span>
+            </div>
+        </div>
+
+        <div class="navbar-right">
+            <ul class="nav-links" id="navbar-links">
+                <!-- nav icons for home and order -->
+                <li>
+                    <a href="index.html" class="active nav-icon-link" aria-label="Home">
+                        <img class="nav-icon-img" alt="Home"
+                             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4747'><path d='M12 3l10 9h-3v9h-4v-6H9v6H5v-9H2z'/></svg>">
+                    </a>
+                </li>
+
+                <li>
+                    <a href="order.html" class="nav-icon-link" aria-label="Order">
+                        <img class="nav-icon-img" alt="Order"
+                             src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4747'><path d='M7 4h-2v2h2V4zm14 2h-2v2h2V6zM7 8h2V6H7v2zm4 0h2V6h-2v2zm4 0h2V6h-2v2zM7 12h2v-2H7v2zm4 0h2v-2h-2v2zm4 0h2v-2h-2v2zM7 16h2v-2H7v2zm4 0h2v-2h-2v2zm4 0h2v-2h-2v2z'/><path d='M4 20h16V8H4v12zm2-10h12v8H6v-8z'/></svg>">
+                    </a>
+                </li>
+
+                <li><a href="search.html">Search</a></li>
+                <li><a href="category.html">Category</a></li>
+
+                <!-- auth controls go here -->
+                <li id="navbar-auth-area"></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- home page content starts here -->
+    <main class="home-page">
+        <!-- main hero area -->
+        <header class="hero-section">
+            <div class="greeting">
+                <p id="dynamic-greeting">Hi User, Good Morning!</p>
+            </div>
+            
+            <div class="hero-grid">
+                <!-- left side headline text -->
+                <div class="hero-left">
+                    <h1 class="hero-headline"><span class="headline-word headline-word--black">GOOD</span> <span class="headline-word headline-word--primary">FOOD</span><br><span class="headline-word headline-word--black">GOOD</span> <span class="headline-word headline-word--primary">MOOD</span></h1>
+                    <p class="hero-subheadline">Enjoy your meal</p>
+                </div>
+
+                <!-- image slider on the right -->
+                <div class="hero-right">
+                    <div class="slider-container">
+                        <!-- slider image -->
+                        <img id="slider-image" src="../assets/pizza-3007395_1280.jpg" alt="Food Item" class="slider-image">
+                        <div class="slider-overlay">
+                            <h3 id="slider-title">pizza</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- category chips -->
+        <section class="food-section">
+            <h2 class="section-title">Categories</h2>
+            <div class="horizontal-scroll-container">
+                <button class="category-badge">pizza</button>
+                <button class="category-badge">Burgers</button>
+                <button class="category-badge">Newari</button>
+                <button class="category-badge">Indian</button>
+                <button class="category-badge">momo</button>
+                <button class="category-badge">Biryani</button>
+                <button class="category-badge">Desserts</button>
+            </div>
+        </section>
+
+        <!-- favorites cards -->
+        <section class="food-section">
+            <h2 class="section-title">My Favorites</h2>
+            <div class="horizontal-scroll-container">
+                <!-- favorite item -->
+                <div class="food-card" onclick="selectFoodItem('Chicken Momos', 'Nepali Kitchen', 150, '../assets/e835ed89023c2a6d2d1933321d59efc4.jpg')">
+                    <img src="../assets/e835ed89023c2a6d2d1933321d59efc4.jpg" alt="Chicken Momos" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Chicken Momos</h3>
+                        <p class="restaurant">Nepali Kitchen</p>
+                        <p class="price">Rs. 150</p>
+                    </div>
+                </div>
+
+                <!-- favorite item -->
+                <div class="food-card" onclick="selectFoodItem('Paneer Burger', 'Burger Hub', 200, '../assets/Chilli_Paneer_Burger.avif')">
+                    <img src="../assets/Chilli_Paneer_Burger.avif" alt="Paneer Burger" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Paneer Burger</h3>
+                        <p class="restaurant">Burger Hub</p>
+                        <p class="price">Rs. 200</p>
+                    </div>
+                </div>
+
+                <!-- favorite item -->
+                <div class="food-card" onclick="selectFoodItem('Veg Biryani', 'Spice House', 180, '../assets/R.jpg')">
+                    <img src="../assets/R.jpg" alt="Veg Biryani" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Veg Biryani</h3>
+                        <p class="restaurant">Spice House</p>
+                        <p class="price">Rs. 180</p>
+                    </div>
+                </div>
+
+                <!-- favorite item -->
+                <div class="food-card" onclick="selectFoodItem('Cheese Pizza', 'Pizza Palace', 300, '../assets/cheese-pizza-jpg.webp')">
+                    <img src="../assets/cheese-pizza-jpg.webp" alt="Cheese Pizza" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Cheese Pizza</h3>
+                        <p class="restaurant">Pizza Palace</p>
+                        <p class="price">Rs. 300</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- offers + discounts -->
+        <section class="food-section">
+            <h2 class="section-title">Offer & Discount</h2>
+            <div class="horizontal-scroll-container">
+                <!-- discount item -->
+                <div class="food-card offer-card" onclick="selectFoodItem('Spicy Momo Box', 'Taste Nepal', 175, '../assets/IMG_2733-scaled.jpg')">
+                    <div class="badge-wrapper">
+                        <span class="discount-badge">-30%</span>
+                    </div>
+                    <img src="../assets/IMG_2733-scaled.jpg" alt="Spicy Momo Box" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Spicy Momo Box</h3>
+                        <p class="restaurant">Taste Nepal</p>
+                        <p class="price"><span class="original-price">Rs. 250</span> Rs. 175</p>
+                    </div>
+                </div>
+
+                <!-- discount item -->
+                <div class="food-card offer-card" onclick="selectFoodItem('Tandoori Chicken', 'Tandoor House', 300, '../assets/tandoori-chicken-is-chicken-dish-prepared-by-roasting-chicken-marinated-yogurt-spices-tandoor-clay-oven-served-with-onion-green-chutney_466689-77620.avif')">
+                    <div class="badge-wrapper">
+                        <span class="discount-badge">-25%</span>
+                    </div>
+                    <img src="../assets/tandoori-chicken-is-chicken-dish-prepared-by-roasting-chicken-marinated-yogurt-spices-tandoor-clay-oven-served-with-onion-green-chutney_466689-77620.avif" alt="Tandoori Chicken" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Tandoori Chicken</h3>
+                        <p class="restaurant">Tandoor House</p>
+                        <p class="price"><span class="original-price">Rs. 400</span> Rs. 300</p>
+                    </div>
+                </div>
+
+                <!-- discount item -->
+                <div class="food-card offer-card" onclick="selectFoodItem('Margherita Pizza', 'Pizza Corner', 280, '../assets/OIP.webp')">
+                    <div class="badge-wrapper">
+                        <span class="discount-badge">-20%</span>
+                    </div>
+                    <img src="../assets/OIP.webp" alt="Margherita Pizza" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Margherita Pizza</h3>
+                        <p class="restaurant">Pizza Corner</p>
+                        <p class="price"><span class="original-price">Rs. 350</span> Rs. 280</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- all menu items -->
+        <section class="food-section">
+            <h2 class="section-title">All Foods</h2>
+            <div class="horizontal-scroll-container">
+                <!-- menu item -->
+                <div class="food-card" onclick="selectFoodItem('Chicken Biryani', 'Biryani Central', 220, '../assets/chickenbryani.webp')">
+                    <img src="../assets/chickenbryani.webp" alt="Chicken Biryani" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Chicken Biryani</h3>
+                        <p class="restaurant">Biryani Central</p>
+                        <p class="price">Rs. 220</p>
+                    </div>
+                </div>
+
+                <!-- menu item -->
+                <div class="food-card" onclick="selectFoodItem('Palak Paneer', 'Indian Delight', 160, '../assets/indian-palak-paneer-curry_988987-25945.avif')">
+                    <img src="../assets/indian-palak-paneer-curry_988987-25945.avif" alt="Palak Paneer" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Palak Paneer</h3>
+                        <p class="restaurant">Indian Delight</p>
+                        <p class="price">Rs. 160</p>
+                    </div>
+                </div>
+
+                <!-- menu item -->
+                <div class="food-card" onclick="selectFoodItem('Fried Rice', 'Asian Kitchen', 140, '../assets/VegetableFriedRice.webp')">
+                    <img src="../assets/VegetableFriedRice.webp" alt="Fried Rice" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Fried Rice</h3>
+                        <p class="restaurant">Asian Kitchen</p>
+                        <p class="price">Rs. 140</p>
+                    </div>
+                </div>
+
+                <!-- menu item -->
+                <div class="food-card" onclick="selectFoodItem('Chocolate Cake', 'Sweet Treats', 120, '../assets/R (1).jpg')">
+                    <img src="../assets/R (1).jpg" alt="Chocolate Cake" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Chocolate Cake</h3>
+                        <p class="restaurant">Sweet Treats</p>
+                        <p class="price">Rs. 120</p>
+                    </div>
+                </div>
+
+                <!-- menu item -->
+                <div class="food-card" onclick="selectFoodItem('Dal Bhaat', 'Home Kitchen', 500, '../assets/Dal-Bhat-with-Rice-and-Tadka.jpg')">
+                    <img src="../assets/Dal-Bhat-with-Rice-and-Tadka.jpg" alt="Dal Bhaat" class="food-card-image">
+                    <div class="food-card-content">
+                        <h3>Dal Bhaat</h3>
+                        <p class="restaurant">Home Kitchen</p>
+                        <p class="price">Rs. 500</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-title">Hunger - Deliver Happiness</p>
+            <div class="footer-links">
+                <a href="#customer-service">Customer Service</a>
+                <span>|</span>
+                <p>Kathmandu | Lalitpur | Bhaktapur</p>
+                <span>|</span>
+                <p>Open Daily 10 AM - 11 PM</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
